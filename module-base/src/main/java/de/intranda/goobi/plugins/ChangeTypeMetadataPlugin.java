@@ -9,11 +9,11 @@ import java.util.List;
 
 import org.apache.commons.configuration.SubnodeConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.goobi.production.plugin.interfaces.IMetadataEditorExtension;
 
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.exceptions.DAOException;
 import de.sub.goobi.helper.exceptions.SwapException;
 import de.sub.goobi.metadaten.Metadaten;
@@ -70,7 +70,7 @@ public class ChangeTypeMetadataPlugin implements IMetadataEditorExtension {
 
         metadataTemplates = new ArrayList<>();
         XMLConfiguration xml = ConfigPlugins.getPluginConfig(title);
-        xml.setExpressionEngine(new XPathExpressionEngine());
+        xml.setExpressionEngine(new SafeXPathExpressionEngine());
 
         String projectName = bean.getMyProzess().getProjekt().getTitel();
         SubnodeConfiguration config = null;
